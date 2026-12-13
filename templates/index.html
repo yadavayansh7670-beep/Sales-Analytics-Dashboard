@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Analytic Dashboard</title>
+</head>
+<body>
+    <h1>Sales Analytic Dashboard</h1>
+    <!-- <h2>Total Revenue:{{revenue}}</h2>
+    <h2>Total Orders:{{Orders}}</h2>
+    <h2>Average Revenue:{{average}}</h2> -->
+    <div class="cards">
+
+    <div class="card">
+        <h3>Total Revenue</h3>
+        <h2>₹{{ revenue }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Orders</h3>
+        <h2>{{ Orders }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Average Revenue</h3>
+        <h2>₹{{ average }}</h2>
+    </div>
+
+</div>
+    <h1>City Wise Sales</h1>
+    {%for city,amount in city_sales.items()%}
+      <p>{{city}}:${{amount}}</p>
+    {%endfor%}
+    {%for month,amount in monthly_sales.items()%}
+      <p>{{month}}:${{amount}}</p>
+    {%endfor%}
+    <h2>Product Wise Revenue</h2>
+
+{% for product, amount in product_sales.items() %}
+    <p>{{ product }} : ₹{{ amount }}</p>
+{% endfor %}
+<h2>Best Selling Product</h2>
+<p>{{ best_product }}</p>
+    <h2>All Sales Records</h2>
+
+    {{ sales_table | safe }}
+    
+</body>
+</html>
