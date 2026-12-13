@@ -26,7 +26,6 @@ A web-based Sales Analytics Dashboard built using Python, Flask, and Pandas to a
 
 ```text
 Sales_Analytics/
-│
 ├── app.py
 ├── test_project.py
 ├── sales.csv
@@ -51,7 +50,7 @@ pip install flask pandas
 python3 app.py
 ```
 
-4. Open `http://127.0.0.1:5000/` in your browser.
+4. Open http://127.0.0.1:5000/ in your browser.
 
 ## Testing
 
